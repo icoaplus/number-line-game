@@ -116,7 +116,7 @@ function render(){answered=false;hadError=false;input='';$('play').classList.rem
  $('prompt').textContent='「？」にはいる数は？';$('subprompt').textContent=problem.dir==='up'?'右へ進むと、数はふえていくよ。':'左へ進むと、数はへっていくよ。';
  $('lineWrap').innerHTML=lineSvg(problem);$('lineWrap').setAttribute('aria-label',`数直線。${problem.dir==='up'?'右へ':'左へ'}進む。左から順に、${problem.values.map((v,i)=>i===problem.targetIndex?'はてな':problem.visible.includes(i)?v:'数字なし').join('、')}。`);
  const isChoice=settings.mode==='choice';$('choices').classList.toggle('hidden',!isChoice);$('padArea').classList.toggle('hidden',isChoice);
- if(isChoice){$('choices').innerHTML=options(problem).map(v=>`<button class="choice" type="button" data-value="${v}" aria-label="${v}">${v}</button>`).join('')}else updateDisplay();
+ if(isChoice){$('choices').innerHTML=options(problem).map(v=>`<button class="choice" type="button" data-value="${v}" aria-label="${v}">${v}</button>`).join('')}else{$('pad').querySelectorAll('button').forEach(b=>b.disabled=false);updateDisplay()}
 }
 function updateDisplay(){$('display').innerHTML=input?esc(input):'<span class="placeholder">数字を入れてね</span>';const b=$('pad').querySelector('[data-action="ok"]');if(b)b.disabled=answered||!input}
 function generatePad(){const keys=['1','2','3','4','5','6','7','8','9','けす','0','こたえる'];$('pad').innerHTML=keys.map(k=>{let action=k==='けす'?'delete':k==='こたえる'?'ok':'digit',klass=action==='ok'?'key submit':action==='delete'?'key action':'key';return `<button type="button" class="${klass}" data-action="${action}" ${action==='digit'?`data-digit="${k}"`:''}>${k}</button>`}).join('')}
