@@ -26,6 +26,42 @@
 .startCircle{display:block;margin:14px auto 0;width:105px;height:105px;border:0;border-radius:50%;background:#ef823a;color:white;font-size:24px;font-weight:bold;box-shadow:0 5px 0 #b95320}.startCircle:active{transform:translateY(4px);box-shadow:0 1px 0 #b95320}
 .timer{font-variant-numeric:tabular-nums}.profileList button.selected{background:#176e9d;color:white}.profileList button:not(.selected){opacity:.65}
 </style>
+<style>
+/* スマホ縦向き対応（タブレット・PCの表示は変えない） */
+@media (max-width:680px){
+.app{padding:11px 11px 40px}
+h1{font-size:24px}
+.subtitle{font-size:14px}
+.identity{grid-template-columns:minmax(0,1fr);padding:12px 14px;margin:12px 0 4px;gap:6px}
+.identity input{width:100%;min-width:0;min-height:46px;font-size:18px}
+.identity small{overflow-wrap:anywhere}
+.settings{margin:12px 0;padding:12px;gap:10px}
+.settings label{flex:1 1 140px;font-size:15px}
+select{min-height:44px;font-size:15px;padding:6px 8px}
+.board{padding:12px 10px 12px}
+.top{font-size:13px}
+.badge{padding:6px 8px}
+.recordButton,.settingsButton{min-height:34px;font-size:12px;padding:5px 8px}
+.playerName{font-size:14px;margin-top:5px}
+.prompt{font-size:21px;margin-top:10px}
+.subprompt{font-size:14px;margin-top:4px}
+.lineWrap{overflow-x:visible;margin:10px 0 2px}
+.lineWrap svg{min-width:0}
+.lineWrap svg text{font-size:46px}
+.lineWrap svg text:first-of-type{font-size:30px}
+.lineWrap svg text:last-of-type{font-size:44px}
+.choiceGrid{margin:10px auto}
+.choice{min-height:56px}
+.padArea{max-width:320px}
+.display{height:44px;line-height:40px;font-size:27px}
+.pad{gap:7px;margin-top:7px}
+.key{min-height:44px}
+.feedback{min-height:38px;font-size:18px;padding:6px 4px}
+.hint{min-height:42px;padding:8px 14px}
+.startCircle{width:92px;height:92px;font-size:21px;margin-top:10px}
+.note{font-size:13px;margin-top:9px}
+}
+</style>
 </head>
 <body><main class="app">
 <h1>数直線の数字をあてよう</h1><p class="subtitle">ならんだ数を見て、「？」の数を考えよう。</p>
@@ -171,4 +207,5 @@ $('hint').addEventListener('click',()=>{if(!playing)return;$('hintText').textCon
 config.step.addEventListener('change',fitRange);
 config.max.addEventListener('change',()=>{const max=Number(config.max.value);if(config.step.value!=='mix'&&!validSteps(max).includes(Number(config.step.value)))config.step.value='mix'});
 })();
-</script></body></html>
+</script><a href="https://icoaplus.github.io/materials/" style="position:fixed;left:10px;bottom:10px;z-index:9999;font-size:12px;line-height:1.4;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.78);color:#5a6b7a;text-decoration:none;border:1px solid rgba(90,107,122,.28);font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif">ホームにもどる</a>
+</body></html>
